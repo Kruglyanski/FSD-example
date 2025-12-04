@@ -53,7 +53,7 @@ const styles = StyleSheet.create({
   root: {
     backgroundColor: colors.background,
     paddingHorizontal: spacing.m,
-    paddingBottom: 8,
+    paddingBottom: 16,
   },
   row: {
     flexDirection: 'row',

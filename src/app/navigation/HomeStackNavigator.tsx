@@ -3,7 +3,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { HomeStackParamList } from './types';
 import { HomePage } from '../../pages/home';
 import { colors } from '../../shared/config/theme';
-import { HomeHeader } from '../../pages/home/ui/HomeHeder';
+import { HomeHeader } from '../../widgets/home-header';
 
 const Stack = createNativeStackNavigator<HomeStackParamList>();
 

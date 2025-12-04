@@ -30,6 +30,7 @@ export const CardsWidget: FC = memo(() => {
   const { width } = useWindowDimensions();
   const [isScrolling, setIsScrolling] = useState(false);
   const plusOpacity = useRef(new Animated.Value(1)).current;
+  const flatlistRef = useRef<FlatList<ICard> | null>(null);
 
   const cardsPerScreen = useMemo(() => {
     if (width < 500) return 2;
@@ -51,6 +52,24 @@ export const CardsWidget: FC = memo(() => {
       useNativeDriver: true,
     }).start();
   }, [isScrolling, plusOpacity]);
+
+  useEffect(() => {
+  const timeout = setTimeout(() => {
+    flatlistRef.current?.scrollToOffset({
+      offset: 50,
+      animated: true,
+    });
+
+    setTimeout(() => {
+      flatlistRef.current?.scrollToOffset({
+        offset: 0,
+        animated: true,
+      });
+    }, 300);
+  }, 300);
+
+  return () => clearTimeout(timeout);
+}, []);
 
   const handleScrollStart = useCallback(() => {
     setIsScrolling(true);
@@ -85,6 +104,7 @@ export const CardsWidget: FC = memo(() => {
   return (
     <View style={styles.root}>
       <FlatList
+      ref={flatlistRef}
         data={mockCards}
         keyExtractor={keyExtractor}
         horizontal

@@ -1,8 +1,9 @@
 import React, { FC, memo } from 'react';
-import { View, Text, StyleSheet, Image } from 'react-native';
+import { View, Text, StyleSheet } from 'react-native';
 import { ITransaction } from '../model/types';
 import { colors, radius } from '../../../shared/config/theme';
 import { formatDate } from '../../../shared/lib/formatDate';
+import { Avatar } from '../../../shared/ui/Avatar';
 
 interface Props {
   item: ITransaction;
@@ -15,13 +16,7 @@ export const TransactionRow: FC<Props> = memo(({ item, categoryColor }) => {
 
   return (
     <View style={styles.row}>
-      <View style={styles.avatar}>
-        {item.image ? (
-          <Image source={item.image} style={styles.avatarImg} />
-        ) : (
-          <Text style={styles.avatarText}>{item.title.charAt(0)}</Text>
-        )}
-      </View>
+      <Avatar avatar={item.image} name={item.title} />
       <View style={styles.textBlock}>
         <Text style={styles.title}>{item.title}</Text>
         <View style={styles.categoryRow}>
@@ -47,27 +42,9 @@ const styles = StyleSheet.create({
     borderRadius: radius.m,
     marginBottom: 6,
   },
-  avatar: {
-    width: 36,
-    height: 36,
-    borderRadius: radius.s,
-    backgroundColor: colors.chipBg,
-    marginRight: 14,
-    alignItems: 'center',
-    justifyContent: 'center',
-    overflow: 'hidden',
-  },
-  avatarImg: {
-    width: '100%',
-    height: '100%',
-  },
-  avatarText: {
-    color: colors.textPrimary,
-    fontWeight: '600',
-    fontSize: 14,
-  },
   textBlock: {
     flex: 1,
+    marginLeft: 16,
   },
   title: {
     color: colors.textPrimary,

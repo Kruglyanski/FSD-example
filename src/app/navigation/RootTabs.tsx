@@ -5,6 +5,7 @@ import { HomeStackNavigator } from './HomeStackNavigator';
 import { colors } from '../../shared/config/theme';
 import { View, Text } from 'react-native';
 import { Icomoon } from '../../shared/ui/AppIcon';
+import { NotificationsStackNavigator } from './NotificationsStackNavigator';
 
 const Tab = createBottomTabNavigator<RootTabParamList>();
 
@@ -83,7 +84,7 @@ export const RootTabs: FC = () => {
       />
       <Tab.Screen
         name="Notifications"
-        component={() => <MockScreen label="Notifications" />}
+        component={NotificationsStackNavigator}
         options={{
           title: 'Notifications',
           tabBarIcon: ({ color }) => (
