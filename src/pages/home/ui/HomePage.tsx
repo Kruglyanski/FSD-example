@@ -13,7 +13,6 @@ import {
 } from '../../../widgets/home-transactions/lib/buildHomeTransactionsData';
 import { colors, spacing } from '../../../shared/config/theme';
 import { CardsWidget } from '../../../widgets/cards-widget';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import { CATEGORY_COLORS } from '../../../widgets/home-transactions/model/constants';
 
 const keyExtractor = (item: ITransaction) => item.id;
@@ -65,7 +64,6 @@ export const HomePage = memo(() => {
   );
 
   return (
-    <SafeAreaView style={styles.safeArea}>
       <SectionList
         sections={sections}
         keyExtractor={keyExtractor}
@@ -74,17 +72,13 @@ export const HomePage = memo(() => {
         showsVerticalScrollIndicator={false}
         ListHeaderComponent={ListHeader}
         contentContainerStyle={styles.contentStyle}
+        style={{ backgroundColor: colors.background }}
         stickySectionHeadersEnabled={false}
       />
-    </SafeAreaView>
   );
 });
 
 const styles = StyleSheet.create({
-  safeArea: {
-    flex: 1,
-    backgroundColor: colors.background,
-  },
   sectionTitle: {
     color: colors.textPrimary,
     fontSize: 16,
@@ -94,6 +88,7 @@ const styles = StyleSheet.create({
   },
   contentStyle: {
     paddingBottom: 100,
+    paddingHorizontal: spacing.m,
     backgroundColor: colors.background,
   },
 });

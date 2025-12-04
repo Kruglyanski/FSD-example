@@ -17,7 +17,8 @@ import {
 } from 'react-native';
 import { mockCards, Card, ICard } from '../../../entities/card';
 import { spacing, colors } from '../../../shared/config/theme';
-import Feather from '@react-native-vector-icons/feather';
+
+import { Icomoon } from '../../../shared/ui/AppIcon';
 
 const RATIO = 98 / 142; // высота / ширина как в макете
 const ADD_WIDTH = 40;
@@ -117,7 +118,7 @@ export const CardsWidget: FC = memo(() => {
             },
           ]}
         >
-          <Feather name="plus" size={24} color={colors.textPrimary} />
+          <Icomoon name="plus" size={24} color={colors.textPrimary} />
         </TouchableOpacity>
       </Animated.View>
     </View>

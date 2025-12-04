@@ -2,7 +2,7 @@ import { StatusBar,  useColorScheme, } from 'react-native';
 import {
   SafeAreaProvider,
 } from 'react-native-safe-area-context';
-import { HomePage } from './src/pages/home';
+import { RouterProvider } from './src/app/providers/router';
 
 function App() {
   const isDarkMode = useColorScheme() === 'dark';
@@ -10,7 +10,7 @@ function App() {
   return (
     <SafeAreaProvider>
       <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <HomePage />
+      <RouterProvider />
     </SafeAreaProvider>
   );
 }
