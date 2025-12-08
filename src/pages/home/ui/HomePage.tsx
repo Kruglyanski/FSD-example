@@ -72,7 +72,7 @@ export const HomePage = memo(() => {
         showsVerticalScrollIndicator={false}
         ListHeaderComponent={ListHeader}
         contentContainerStyle={styles.contentStyle}
-        style={{ backgroundColor: colors.background }}
+        style={styles.listStyle}
         stickySectionHeadersEnabled={false}
       />
   );
@@ -89,6 +89,9 @@ const styles = StyleSheet.create({
   contentStyle: {
     paddingBottom: 100,
     paddingHorizontal: spacing.m,
+    backgroundColor: colors.background,
+  },
+  listStyle: {
     backgroundColor: colors.background,
   },
 });
